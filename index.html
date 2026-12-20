@@ -7,298 +7,379 @@
   <meta name="author" content="Yichan Wei">
   <meta name="description" content="Yichan Wei - Master at SOM, Xi'an Jiaotong University. 
     Research in Economics in HIS, Causal inference, and Data science">
-  <link rel="stylesheet" type="text/css" href="stylesheet.css">
+  <!-- Font Awesome：标题 / 联系方式前面的图标（qizekun 模板同款） -->
+  <!-- 异步加载：加载失败也只是不显示图标，不会拖慢页面 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
   <link rel="icon" type="image/png" href="images/XJTU.png">
+  <!-- 浏览器禁用 JS 时的兜底：直接显示论文封面 -->
+  <noscript><style>.publication-item .photo img { opacity: 1; }</style></noscript>
 
   <style>
-  body {
-    font-family: Arial, sans-serif;
-    max-width: 900px;
-    margin: 40px auto;
-    line-height: 1.6;
-  }
-  /* .container {
-    display: flex;
-    align-items: flex-start;
-    gap: 40px;
-  } */
-  .container {
-    display: flex;
-    flex-direction: column;  /* 改为纵向排列 */
-    gap: 40px;               /* 保持间距 */
-    align-items: stretch;    /* 让子元素撑满宽度 */
-  }
-  .text {
-    flex: 2;
-  }
-  .text h1 {
-    font-size: 2em;
-    margin-bottom: 0.5em;
-  }
-  a {
-    /* margin-right: 15px; */
-    text-decoration: none;
-    color: #1a73e8;
-  }
-  .links-section a {
-    /* margin-right: 15px; */
-    text-decoration: none;
-    color: #1a73e8;
-  }
-  .photo img {
-    width: 200px;
-    border-radius: 8px;
-  }
-  
-  .footer {
-    text-align: center;
-    margin-top: 40px;
-    padding: 20px 0;
-    border-top: 1px solid #e0e0e0;
-  }
-  
-  .visitor-map {
+    /* ================= 字体：优先用仓库 fonts/ 目录下的文件，没有则从 jsDelivr 加载，再不行回退到系统字体 ================= */
+    @font-face {
+      font-family: 'Lora';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: local('Lora Bold'),
+           url('fonts/lora-latin-700-normal.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/npm/@fontsource/lora@5/files/lora-latin-700-normal.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lato';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: local('Lato Regular'),
+           url('fonts/lato-latin-400-normal.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/npm/@fontsource/lato@5/files/lato-latin-400-normal.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lato';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: local('Lato Bold'),
+           url('fonts/lato-latin-700-normal.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/npm/@fontsource/lato@5/files/lato-latin-700-normal.woff2') format('woff2');
+    }
+
+    /* ================= 基础 ================= */
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.5;
+      color: #212529;
+      background-color: #f8f9fa;
+    }
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;              /* 卡片之间的间距 */
+    }
+
+    /* ================= 链接：点击 / 悬停动态（Bootstrap 同款） ================= */
+    a {
+      color: #7b8cf0;
+      text-decoration: none;
+      transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out;
+    }
+    a:hover  { color: #5a6be0; text-decoration: underline; }
+    a:active { color: #4a59c4; }   /* 按下时更深 */
+
+    /* ================= 卡片外框 ================= */
+    .card {
+      background-color: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.125);
+      border-radius: 0.8rem;
+      box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075);
+      overflow: hidden;
+    }
+    .card-body { padding: 2rem; }
+
+    /* ================= 卡片标题（qizekun 的 "News" / "Selected Research" 样式） ================= */
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      margin: 0;
+      padding: 1rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border-bottom: 1px solid #dee2e6;
+    }
+    .card-title i { color: #6c757d; }
+    .card-title .title-link {
+      margin-left: auto;
+      font-weight: 400;
+      font-size: .875rem;
+    }
+
+    /* ================= 个人简介 ================= */
+    .profile-name {
+      font-family: "Lora", Georgia, "Palatino Linotype", Palatino, "Times New Roman", serif;
+      font-size: 2.25rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: .01em;
+      text-align: center;
+      margin: 0 auto 1rem;          /* 上下左右居中 */
+      width: fit-content;           /* 宽度只包住文字，让渐变色刚好铺在名字上 */
+      color: #6c5ce7;               /* 不支持渐变时的备用颜色 */
+      background: linear-gradient(90deg, #5b4a9e 0%, #8b7fe8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .profile-photo {
+      float: right;
+      width: 180px;
+      margin: 0 0 1rem 1.5rem;
+    }
+    .profile-photo img {
+      width: 100%;
+      padding: .25rem;
+      background: #fff;
+      border: 1px solid #dee2e6;
+      border-radius: .25rem;
+    }
+    .profile-bio { margin-top: 1rem; }
+    .profile-bio p { margin: 0 0 .5rem; text-align: justify; }
+    .profile-divider {
+      border: 0;
+      border-top: 1px solid rgba(0, 0, 0, .1);
+      margin: 1rem 0;
+    }
+
+    /* ================= Email / Scholar / GitHub 排版（一行横排，图标 + 文字） ================= */
+    .contact-links a {
+      display: inline-block;
+      padding-right: 1rem;      /* 每项之间留白 */
+      white-space: nowrap;
+    }
+    .contact-links i { width: 1.25em; text-align: center; }
+    .email-text { font-family: "Source Code Pro", Menlo, Consolas, monospace; font-size: .9em; }
+
+    /* ================= News 列表 ================= */
+    .news-list { list-style: none; margin: 0; padding: .5rem 1rem 1rem; font-size: 1rem; }
+    .news-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      padding: .25rem 0;
+    }
+    .news-list li + li { border-top: 1px solid #dee2e6; }
+    .news-list .news-year { color: #6c757d; flex-shrink: 0; width: 3rem; }
+    .news-list .news-date { margin-left: auto; color: #6c757d; font-style: italic; white-space: nowrap; }
+
+    /* ================= 论文条目 ================= */
+    .publication-item {
+      display: flex;
+      align-items: flex-start;
+      padding: 1rem;
+      border-bottom: 1px solid #dee2e6;
+      transition: background-color .2s ease-in-out;   /* 悬停高亮 */
+    }
+    .publication-item:last-of-type { border-bottom: 0; }
+    .publication-item:hover { background-color: #f8f9fa; }
+    .publication-item .photo {
+      flex: 0 0 25%;
+      padding-right: 1rem;
+    }
+    .publication-item .photo img {
+      width: 100%;
+      border-radius: .25rem;
+      opacity: 0;                                     /* 封面淡入 */
+      transition: opacity .3s ease-in-out, transform .2s ease-in-out;
+    }
+    .publication-item .photo img.loaded { opacity: 1; }
+    .publication-item:hover .photo img { transform: scale(1.03); }
+    .publication-content { flex: 1; min-width: 0; }
+    .publication-content .title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 .25rem;
+      line-height: 1.2;
+    }
+    .publication-content .authors,
+    .publication-content .publication-venue,
+    .publication-content .publication-links {
+      margin: 0;
+      font-size: .875rem;
+    }
+    .publication-content .publication-links {
+      line-height: 1.25;
+      color: #6c757d;
+      margin-top: .25rem;
+    }
+    .publication-content .publication-links a { color: #6c757d; }
+    .publication-content .publication-links a:hover { color: #7b8cf0; text-decoration: none; }
+    .card-note { margin: 0; padding: 0 1rem 1rem; font-size: .875rem; color: #6c757d; }
+
+    /* ================= Footer ================= */
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px 0;
+      border-top: 1px solid #e0e0e0;
+      font-size: .875rem;
+    }
+    .visitor-map {
       display: flex;
       justify-content: center;
       margin-bottom: 15px;
-  }
-  
-  .footer p {
-      margin: 5px 0;
-      color: #666;
-      font-size: 14px;
-  }
+    }
+    .footer p { margin: 5px 0; color: #666; font-size: 14px; }
 
-  /* 论文条目容器 */
-  .publication-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 20px;
-      margin: 20px 0;
-      padding: 15px;
-      border: 1px solid #e0e0e0;
-      border-radius: 8px;
-      background-color: #f9f9f9;
-  }
-  
-  /* 论文图片 */
-  .publication-item .photo {
-      flex-shrink: 0;
-      width: 120px;
-  }
-  
-  .publication-item .photo img {
-      width: 100%;
-      height: auto;
-      border-radius: 4px;
-      border: 1px solid #ddd;
-  }
-  
-  /* 论文内容 */
-  .publication-content {
-      flex: 1;
-  }
-  
-  .publication-content .authors {
-      margin: 8px 0;
-      color: #555;
-      font-size: 14px;
-  }
-  
-  .publication-content .publication-venue {
-      color: #666;
-      font-size: 13px;
-      font-style: italic;
-      margin-bottom: 5px;
-  }
-  
-  .publication-content .publication-doi a {
-      color: #1a73e8;
-      font-size: 13px;
-  }
-    
-</style>
+    /* ================= 手机端 ================= */
+    @media (max-width: 640px) {
+      .card-body { padding: 1.25rem; }
+      .profile-name { font-size: 1.75rem; }
+      .profile-photo { float: none; width: 120px; margin: 0 auto 1rem; }
+      .profile-photo img { border-radius: 50%; }
+      .publication-item { flex-direction: column; }
+      .publication-item .photo { flex: none; width: 100%; padding: 0 0 .75rem; }
+    }
+  </style>
 </head>
-  
+
 <body>
   <div class="container">
 
-    <!-- Profile Section -->
-    <section class="section-card profile-section">
-        <div style="display: flex; align-items: center; gap: 40px; flex-wrap: wrap; justify-content: center;">
-            <div style="flex: 1; min-width: 300px;">
-                <p style="text-align: center; margin-bottom: 20px;">
-                    <h1>Yichan Wei</h1>
-                </p>
-                <p style="text-align: justify;">
-                    I am a <b>Business Analyst</b> at <b>Meituan</b>, responsible for data modeling in the natural person 
-                    domain and user traffic behavior domain.
-                </p>
-                <p style="text-align: justify;">
-                    I obtained my bachelor's and master's degrees in Management Science and Engineering from 
-                    <a href="https://som.xjtu.edu.cn/en/">SOM, Xi'an Jiaotong University</a>, advised by Prof. 
-                    <a href="https://gr.xjtu.edu.cn/web/xiaoxiaoliu">Xiaoxiao Liu</a>. 
-                    My research focuses on <b>Economics in HIS</b>, <b>Causal inference</b>, and <b>Data science</b>.
-                </p>
-                <div class="links-section">
-                    <a href="mailto:xjwyc321@stu.xjtu.edu.cn">Email</a> /
-                    <a href="https://scholar.google.com/">Google Scholar</a> /
-                    <a href="https://github.com/weiyichan01">GitHub</a> /
-                    <a href="cv/YourName_CV.pdf">CV</a>
-                </div>
-            </div>
-            <div class="photo">
-                <img src="images/profile.jpg" alt="Your photo">
-            </div>
+    <!-- ================= Profile ================= -->
+    <section class="card">
+      <div class="card-body">
+        <div class="profile-photo">
+          <img src="images/profile.jpg" alt="Yichan Wei">
         </div>
+
+        <div class="profile-name">Yichan Wei</div>
+
+        <div class="profile-bio">
+          <p>
+            I am a <b>Business Analyst</b> at <b>Meituan</b>, responsible for data modeling in the natural person
+            domain and user traffic behavior domain.
+          </p>
+          <p>
+            I obtained my bachelor's and master's degrees in Management Science and Engineering from
+            <a href="https://som.xjtu.edu.cn/en/">SOM, Xi'an Jiaotong University</a>, advised by Prof.
+            <a href="https://gr.xjtu.edu.cn/web/xiaoxiaoliu">Xiaoxiao Liu</a>.
+            My research focuses on <b>Economics in HIS</b>, <b>Causal inference</b>, and <b>Data science</b>.
+          </p>
+        </div>
+
+        <hr class="profile-divider">
+
+        <!-- Email / Google Scholar / GitHub -->
+        <div class="contact-links">
+          <a href="mailto:xjwyc321@stu.xjtu.edu.cn">
+            <i class="fas fa-at"></i> <span class="email-text">xjwyc321(at)stu.xjtu.edu.cn</span>
+          </a>
+          <a href="https://scholar.google.com/" target="_blank">
+            <i class="fab fa-google-scholar"></i> Google Scholar
+          </a>
+          <a href="https://github.com/weiyichan01" target="_blank">
+            <i class="fab fa-github"></i> GitHub
+          </a>
+        </div>
+      </div>
     </section>
 
-    <!-- Research Section -->
-    <section class="section-card">
-        <b>Research</b>
-        <ul class="news-list">
-            <li>
-                <b>2025-07</b>
-                <span>One paper recognized as <b>Outstanding Master's Thesis</b> at <a href="https://gs.xjtu.edu.cn/info/1187/10966.htm">Xi'an Jiaotong University</a>.</span>
-            </li>
-            <li>
-                <b>2024-04</b>
-                <span>One paper published in <a href="https://www.jmir.org/">JMIR</a>.</span>
-            </li>
-            <li>
-                <b>2023-10</b>
-                <span>Two papers accepted to <a href="https://cnais.sem.tsinghua.edu.cn/index.htm">CNAIS 2023</a> as <b>Oral presentation</b>.</span>
-            </li>
-            <li>
-                <b>2023-06</b>
-                <span>One paper accepted to <a href="https://2023.cswimworkshop.org/">CSWIM 2023</a> and one paper accepted to <a href="https://www.icec.net/icec-conference">ICEC 2023</a>.</span>
-            </li>
-        </ul>
-
-        <!-- Master thesis -->
-        <div class="publication-item">
-            <div class="photo">
-                <img src="images/master_paper.png" alt="Your photo">
-            </div>
-            <div class="publication-content">
-                <b>The Impact of Generative AI Services in Online Healthcare Communities on Patients’ Healthcare Behaviors</b>
-                <div class="authors">
-                    Author: <strong>Yichan Wei</strong>   Supervisor: Associate Prof. Xiaoxiao Liu
-                </div>
-                <div class="publication-venue">
-                    Outstanding Master's Thesis, Xi'an Jiaotong University (2025)
-                </div>
-            </div> 
-        </div>
-      
-        <!-- JMIR -->
-        <div class="publication-item">
-            <div class="photo">
-                <img src="images/JMIR.png" alt="Your photo">
-            </div>
-            <div class="publication-content">
-                <b>Prosocial Behaviors and Their Impact on E-Consultations: The Moderating Role of Online and Offline Doctor Reputation in an Online Healthcare Community</b>
-                <div class="authors">
-                    Xiaoxiao Liu, Huijing Guo, Le Wang, Mingye Hu, <strong>Yichan Wei</strong>, Fei Liu, Xifu Wang*
-                </div>
-                <div class="publication-venue">
-                    Journal of Medical Internet Research, 2024, 26: e52646
-                </div>
-                <div class="publication-doi">
-                    <a href="https://www.jmir.org/2024/1/e52646/">doi:10.2196/52646</a>
-                </div>
-            </div> 
-        </div>
-
-        <!-- CNAIS 1-->
-        <div class="publication-item">
-            <div class="photo">
-                <img src="images/CNAIS_1.png" alt="Your photo">
-            </div>
-            <div class="publication-content">
-                <b>Beyond the Surface: The Impact of Internet Health Insurance Coverage on the Use of Online Medical Services</b>
-                <div class="authors">
-                     <strong>Yichan Wei</strong>, Xiaoxiao Liu, Yan Li, Mingye Hu
-                </div>
-                <div class="publication-venue">
-                    Chinese Association for Information Systems 2023 (CNAIS 2023)
-                </div>
-            </div> 
-        </div>
-
-
-        <!-- CNAIS 2-->
-        <div class="publication-item">
-            <div class="photo">
-                <img src="images/CNAIS_2.png" alt="Your photo">
-            </div>
-            <div class="publication-content">
-                <b>Price Information from Peer Patients: The Impact of Price Disclosure on Patients’ Post-Service Satisfaction</b>
-                <div class="authors">
-                     <strong>Yichan Wei</strong>, Xiaoxiao Liu, Mingye Hu
-                </div>
-                <div class="publication-venue">
-                    Chinese Association for Information Systems 2023 (CNAIS 2023)
-                </div>
-            </div> 
-        </div>
-
-        <!-- CSWIM-->
-        <div class="publication-item">
-            <div class="photo">
-                <img src="images/CSWIM.png" alt="Your photo">
-            </div>
-            <div class="publication-content">
-                <b>The Impact of Patients’ Monetary Rewards on Doctors’ Contribution Behaviors in Online Healthcare Question-and-Answer Platforms</b>
-                <div class="authors">
-                     Di Shi, Xiaoxiao Liu, Huijing Guo, <strong>Yichan Wei</strong>
-                </div>
-                <div class="publication-venue">
-                    Proceedings of the 16th China Summer Workshop on Information Management (CSWIM 2023)
-                </div>
-            </div> 
-        </div>
-      
-        <p style="margin-top: 20px; color: var(--text-muted); font-size: 13px;">
-            * indicates corresponding author.
-        </p>
+    <!-- ================= News ================= -->
+    <section class="card">
+      <h6 class="card-title"><i class="fas fa-rss"></i> News</h6>
+      <ul class="news-list">
+        <li>
+          <span class="news-year">2025</span>
+          <span>One paper recognized as <b>Outstanding Master's Thesis</b> at <a href="https://gs.xjtu.edu.cn/info/1187/10966.htm">Xi'an Jiaotong University</a>.</span>
+          <span class="news-date">Jul</span>
+        </li>
+        <li>
+          <span class="news-year">2024</span>
+          <span>One paper published in <a href="https://www.jmir.org/">JMIR</a>.</span>
+          <span class="news-date">Apr</span>
+        </li>
+        <li>
+          <span class="news-year">2023</span>
+          <span>Two papers accepted to <a href="https://cnais.sem.tsinghua.edu.cn/index.htm">CNAIS 2023</a> as <b>Oral presentation</b>.</span>
+          <span class="news-date">Oct</span>
+        </li>
+        <li>
+          <span class="news-year">2023</span>
+          <span>One paper accepted to <a href="https://2023.cswimworkshop.org/">CSWIM 2023</a> and one paper accepted to <a href="https://www.icec.net/icec-conference">ICEC 2023</a>.</span>
+          <span class="news-date">Jun</span>
+        </li>
+      </ul>
     </section>
 
-    <!-- Footer -->
+    <!-- ================= Publications ================= -->
+    <section class="card">
+      <h6 class="card-title"><i class="fas fa-star"></i> Publications</h6>
+
+      <!-- Master thesis -->
+      <div class="publication-item">
+        <div class="photo"><img src="images/master_paper.png" alt="Master thesis" class="pub-cover"></div>
+        <div class="publication-content">
+          <h5 class="title">The Impact of Generative AI Services in Online Healthcare Communities on Patients’ Healthcare Behaviors</h5>
+          <p class="authors">Author: <strong>Yichan Wei</strong> &nbsp; Supervisor: Associate Prof. Xiaoxiao Liu</p>
+          <p class="publication-venue"><b>Outstanding Master's Thesis</b>, Xi'an Jiaotong University, 2025</p>
+        </div>
+      </div>
+
+      <!-- JMIR -->
+      <div class="publication-item">
+        <div class="photo"><img src="images/JMIR.png" alt="JMIR paper" class="pub-cover"></div>
+        <div class="publication-content">
+          <h5 class="title">Prosocial Behaviors and Their Impact on E-Consultations: The Moderating Role of Online and Offline Doctor Reputation in an Online Healthcare Community</h5>
+          <p class="authors">Xiaoxiao Liu, Huijing Guo, Le Wang, Mingye Hu, <strong>Yichan Wei</strong>, Fei Liu, Xifu Wang*</p>
+          <p class="publication-venue"><i><b>Journal of Medical Internet Research (JMIR)</b></i>, 2024, 26: e52646</p>
+          <p class="publication-links"><a href="https://www.jmir.org/2024/1/e52646/" target="_blank">[DOI]</a></p>
+        </div>
+      </div>
+
+      <!-- CNAIS 1 -->
+      <div class="publication-item">
+        <div class="photo"><img src="images/CNAIS_1.png" alt="CNAIS paper" class="pub-cover"></div>
+        <div class="publication-content">
+          <h5 class="title">Beyond the Surface: The Impact of Internet Health Insurance Coverage on the Use of Online Medical Services</h5>
+          <p class="authors"><strong>Yichan Wei</strong>, Xiaoxiao Liu, Yan Li, Mingye Hu</p>
+          <p class="publication-venue"><i>Chinese Association for Information Systems 2023 (<b>CNAIS 2023</b>)</i></p>
+        </div>
+      </div>
+
+      <!-- CNAIS 2 -->
+      <div class="publication-item">
+        <div class="photo"><img src="images/CNAIS_2.png" alt="CNAIS paper" class="pub-cover"></div>
+        <div class="publication-content">
+          <h5 class="title">Price Information from Peer Patients: The Impact of Price Disclosure on Patients’ Post-Service Satisfaction</h5>
+          <p class="authors"><strong>Yichan Wei</strong>, Xiaoxiao Liu, Mingye Hu</p>
+          <p class="publication-venue"><i>Chinese Association for Information Systems 2023 (<b>CNAIS 2023</b>)</i></p>
+        </div>
+      </div>
+
+      <!-- CSWIM -->
+      <div class="publication-item">
+        <div class="photo"><img src="images/CSWIM.png" alt="CSWIM paper" class="pub-cover"></div>
+        <div class="publication-content">
+          <h5 class="title">The Impact of Patients’ Monetary Rewards on Doctors’ Contribution Behaviors in Online Healthcare Question-and-Answer Platforms</h5>
+          <p class="authors">Di Shi, Xiaoxiao Liu, Huijing Guo, <strong>Yichan Wei</strong></p>
+          <p class="publication-venue"><i>Proceedings of the 16th China Summer Workshop on Information Management (<b>CSWIM 2023</b>)</i></p>
+        </div>
+      </div>
+
+      <p class="card-note">* indicates corresponding author.</p>
+    </section>
+
+    <!-- ================= Footer ================= -->
     <footer class="footer">
-        <div class="visitor-map">
-            <div id="clustrmaps-widget" style="width: 80px;">
-                <script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=dJE964c98BuoQGLzoiq9QlcOzqgmqEnqjG-SQ5Al-Rw"></script>
-            </div>
+      <div class="visitor-map">
+        <div id="clustrmaps-widget" style="width: 80px;">
+          <script type="text/javascript" id="clstr_globe" src="//clustrmaps.com/globe.js?d=dJE964c98BuoQGLzoiq9QlcOzqgmqEnqjG-SQ5Al-Rw"></script>
         </div>
-        <p>&copy; Yichan Wei | Last updated: Feb 22, 2026</p>
-        <p style="margin-top: 8px;">
-            <a href="https://jonbarron.info/">Website Template</a>
-        </p>
+      </div>
+      <p>&copy; Yichan Wei | Last updated: Feb 22, 2026</p>
+      <p style="margin-top: 8px;">
+        <a href="https://jonbarron.info/">Website Template</a>
+      </p>
     </footer>
-    
+
   </div>
 
   <script>
-    document.getElementById('txtSelected').addEventListener('click', function () {
-        toggleContent('Selected');
+    // 论文封面加载完成后淡入（对应 qizekun 模板里 lazyload 的 fadeIn 效果）
+    document.querySelectorAll('img.pub-cover').forEach(function (img) {
+      function show() { img.classList.add('loaded'); }
+      if (img.complete && img.naturalWidth > 0) { show(); }
+      else {
+        img.addEventListener('load', show);
+        img.addEventListener('error', show);
+      }
     });
-
-    document.getElementById('txtDate').addEventListener('click', function () {
-        toggleContent('Date');
-    });
-
-    function toggleContent(type) {
-        document.querySelectorAll('.toggle-text').forEach(text => {
-            text.classList.remove('active');
-        });
-        document.querySelectorAll('.content').forEach(content => {
-            content.classList.remove('active');
-        });
-
-        document.getElementById('txt' + type).classList.add('active');
-        document.getElementById('content' + type).classList.add('active');
-    }
   </script>
 </body>
 </html>
