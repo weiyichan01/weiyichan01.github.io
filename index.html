@@ -7,7 +7,7 @@
   <meta name="author" content="Yichan Wei">
   <meta name="description" content="Yichan Wei - Master at SOM, Xi'an Jiaotong University. 
     Research in Economics in HIS, Causal inference, and Data science">
-  <!-- Font Awesome：标题 / 联系方式前面的图标（qizekun 模板同款） -->
+  <!-- Font Awesome：标题 / 联系方式前面的图标-->
   <!-- 异步加载：加载失败也只是不显示图标，不会拖慢页面 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
   <link rel="icon" type="image/png" href="images/XJTU.png">
@@ -107,10 +107,10 @@
       font-weight: 700;
       line-height: 1.15;
       letter-spacing: .01em;
-      text-align: center;
-      margin: 0 auto 1rem;          /* 上下左右居中 */
-      width: fit-content;           /* 宽度只包住文字，让渐变色刚好铺在名字上 */
-      color: #6c5ce7;               /* 不支持渐变时的备用颜色 */
+      text-align: left;               /* 原来: center */
+      margin: 0 0 1rem;               /* 原来: 0 auto 1rem */
+      width: fit-content;              /* 保留：渐变色只铺在名字文字上 */
+      color: #6c5ce7;
       background: linear-gradient(90deg, #5b4a9e 0%, #8b7fe8 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -371,7 +371,7 @@
   </div>
 
   <script>
-    // 论文封面加载完成后淡入（对应 qizekun 模板里 lazyload 的 fadeIn 效果）
+    // 论文封面加载完成后淡入（对应模板里 lazyload 的 fadeIn 效果）
     document.querySelectorAll('img.pub-cover').forEach(function (img) {
       function show() { img.classList.add('loaded'); }
       if (img.complete && img.naturalWidth > 0) { show(); }
